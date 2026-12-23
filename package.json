@@ -1,0 +1,31 @@
+{
+  "name": "agent-ready",
+  "version": "0.1.0",
+  "description": "A readiness score for how well AI agents can use your product's docs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Vedant Khairnar",
+  "bin": {
+    "agent-ready": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "dev": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
