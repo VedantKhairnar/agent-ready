@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><title>Notes</title></head>
+<body>
+<h1>Notes</h1>
+<h2>List notes</h2>
+<p>Returns your notes, newest first. Use <code>limit</code> to control how many notes are returned (default 20, max 100).</p>
+<pre>curl "https://api.acme.example/v2/notes?limit=10" \
+  -H "Authorization: Bearer $ACME_TOKEN"</pre>
+<h2>Create a note</h2>
+<p>Send a JSON body with a <code>title</code> and a <code>body</code>.</p>
+<pre>curl -X POST https://api.acme.example/v2/notes \
+  -H "Authorization: Bearer $ACME_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Hello", "body": "First note"}'</pre>
+</body></html>

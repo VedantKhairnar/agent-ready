@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><title>Pagination</title></head>
+<body>
+<h1>Pagination</h1>
+<p>List endpoints use cursor pagination. Each response includes a <code>next_cursor</code>. Pass it back as the <code>cursor</code> query parameter to fetch the next page.</p>
+<pre>{
+  "notes": [ ... ],
+  "next_cursor": "c_8fj2k"
+}</pre>
+<pre>curl "https://api.acme.example/v2/notes?cursor=c_8fj2k" \
+  -H "Authorization: Bearer $ACME_TOKEN"</pre>
+<p>When <code>next_cursor</code> is null there are no more pages.</p>
+</body></html>

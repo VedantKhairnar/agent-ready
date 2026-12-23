@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><title>Webhooks</title></head>
+<body>
+<h1>Webhooks</h1>
+<p>Webhooks were reworked this year. Some accounts use the older endpoint below and some have moved to the newer one; which applies to you depends on when your account was created.</p>
+<h2>Registering a webhook (original)</h2>
+<pre>curl -X POST https://api.acme.example/v1/hooks \
+  -d '{"event": "note.created", "url": "https://example.com/hook"}'</pre>
+<h2>Registering a webhook</h2>
+<p>The endpoint above may still work for you. If your account was migrated, register webhooks like this instead:</p>
+<pre>curl -X POST https://api.acme.example/v2/webhooks \
+  -H "Authorization: Bearer $ACME_TOKEN" \
+  -d '{"events": ["note.created"], "url": "https://example.com/hook"}'</pre>
+<p>Contact support if you are not sure which one applies.</p>
+</body></html>

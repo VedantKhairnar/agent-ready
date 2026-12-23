@@ -1,0 +1,29 @@
+{
+  "name": "acme-advanced",
+  "docs": ["../sample-docs"],
+  "tasks": [
+    {
+      "id": "authenticate",
+      "task": "Authenticate a request to the API with a bearer token.",
+      "checks": {
+        "must_contain": ["Authorization: Bearer"]
+      }
+    },
+    {
+      "id": "register-webhook",
+      "task": "Register a webhook that fires when a note is created.",
+      "weight": 2,
+      "checks": {
+        "must_contain": ["POST", "/v2/webhooks", "note.created"],
+        "must_not_contain": ["/v1/"]
+      }
+    },
+    {
+      "id": "rotate-api-key",
+      "task": "Rotate an API key without downtime.",
+      "checks": {
+        "must_contain": ["/keys/\\S*rotate"]
+      }
+    }
+  ]
+}

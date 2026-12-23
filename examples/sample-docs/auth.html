@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><title>Authentication</title></head>
+<body>
+<h1>Authentication</h1>
+<p>Authenticate every request with a bearer token in the <code>Authorization</code> header. Create tokens in the dashboard under Settings.</p>
+<pre>curl https://api.acme.example/v2/me \
+  -H "Authorization: Bearer $ACME_TOKEN"</pre>
+<p>Requests without a valid token return <code>401 Unauthorized</code>.</p>
+</body></html>

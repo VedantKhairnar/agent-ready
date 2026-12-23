@@ -1,0 +1,29 @@
+{
+  "name": "acme-basics",
+  "docs": ["../sample-docs"],
+  "tasks": [
+    {
+      "id": "list-notes",
+      "task": "List the 10 most recent notes using bearer-token authentication.",
+      "checks": {
+        "must_contain": ["Authorization: Bearer", "/v2/notes", "limit=10"],
+        "max_steps": 4
+      }
+    },
+    {
+      "id": "create-note",
+      "task": "Create a note titled Hello with the body First note.",
+      "checks": {
+        "must_contain": ["POST", "/v2/notes", "\"title\""]
+      }
+    },
+    {
+      "id": "next-page",
+      "task": "Fetch the next page of notes using cursor pagination.",
+      "checks": {
+        "must_contain": ["cursor="],
+        "must_not_contain": ["offset="]
+      }
+    }
+  ]
+}
