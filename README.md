@@ -106,7 +106,7 @@ A run **passes** only if the agent returns an answer and every check passes.
 | Agent | What it is |
 |---|---|
 | `mock` | Deterministic baseline, no LLM. Opens the single best keyword-matching page and answers with its first two code blocks. It measures how findable and unambiguous an answer is for a naive reader. Useful for demos, tests, and CI smoke checks. |
-| `gemini` | Gemini through the Gemini API (function calling, plain `fetch`), same tools and rules as `anthropic`. Needs `GEMINI_API_KEY`. Default model `gemini-2.5-flash`. Retries 429/500/503. Tested with a stubbed API only so far. |
+| `gemini` | Gemini through the Gemini API (function calling, plain `fetch`), same tools and rules as `anthropic`. Needs `GEMINI_API_KEY`. Default model `gemini-2.5-flash`. Retries 429/500/503. Unit-tested with a stubbed API; one task (`next-page`) also verified end to end against the live API (read docs, then submitted a passing answer). A full live run was cut short by free-tier quota limits, so no benchmark is published. |
 | `anthropic` | Claude through the Messages API using plain `fetch` (no SDK). The agent sees only a docs index and two tools, `read_doc` and `submit_answer`, and is told not to use prior knowledge. Needs `ANTHROPIC_API_KEY`; fails with a clear error without it. |
 
 Adding an agent means implementing `run(input) => { finalAnswer, steps, tokens?, error? }`
