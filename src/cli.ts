@@ -12,7 +12,7 @@ const HELP = `agent-ready ${VERSION}
 A readiness score for how well AI agents can use your docs.
 
 Usage:
-  agent-ready run <tasks.json|dir> [--runs 5] [--agent mock|anthropic] [--model <id>] [--out <dir>]
+  agent-ready run <tasks.json|dir> [--runs 5] [--agent mock|anthropic|gemini] [--model <id>] [--out <dir>]
   agent-ready report <runs-dir> [--html <file>]
   agent-ready diff <old-runs-dir> <new-runs-dir> [--fail-on-regression]
   agent-ready --help | --version
@@ -20,6 +20,7 @@ Usage:
 Agents:
   mock       Deterministic keyword-reader baseline. No API key needed.
   anthropic  Claude via the Messages API. Needs ANTHROPIC_API_KEY.
+  gemini     Gemini via the Gemini API. Needs GEMINI_API_KEY.
 `;
 
 interface Parsed {
